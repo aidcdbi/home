@@ -115,6 +115,13 @@ a.card:hover, .card:hover { transform: translateY(-4px); border-color: #c9d3e6; 
 .stats-label { margin-top: .35rem; color: #edf2ff; font-size: .9rem; }
 .photo-placeholder { display: grid; min-height: 180px; place-items: center; background: linear-gradient(135deg, #e8ecf5, #f7f8fb); color: var(--ink-muted); font-size: .875rem; }
 .reveal { animation: enter-up .58s var(--ease-out) both; }
+.scroll-reveal { transition: opacity .6s var(--ease-out), transform .6s var(--ease-out), filter .6s var(--ease-out); }
+.scroll-reveal.is-pending { opacity: 0; transform: translateY(18px); filter: blur(2px); }
+.scroll-reveal.is-visible > * { animation: reveal-child .48s var(--ease-out) both; }
+.scroll-reveal.is-visible > :nth-child(2) { animation-delay: 70ms; }
+.scroll-reveal.is-visible > :nth-child(3) { animation-delay: 140ms; }
+.scroll-reveal.is-visible > :nth-child(4) { animation-delay: 210ms; }
+@keyframes reveal-child { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
 @keyframes enter-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .container { width: min(var(--content-width), calc(100% - 2.5rem)); } }
 @media (max-width: 600px) {
@@ -133,4 +140,5 @@ a.card:hover, .card:hover { transform: translateY(-4px); border-color: #c9d3e6; 
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .scroll-reveal.is-pending { opacity: 1; transform: none; filter: none; }
 }

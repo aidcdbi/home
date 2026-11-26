@@ -18,6 +18,8 @@ DM Sans is loaded with `next/font` for a softer, readable interface. Roboto Mono
 
 Header, mobile drawer, search dialog, action prompt, hero, feature tiles, project cards, stats strip, news cards, partner strip, CTA band, footer, page heading, breadcrumb and forms. Buttons use primary, dark-banner outline, light-background secondary and white-banner variants with shared sizing and responsive CTA widths.
 
+Motion is intentionally restrained: the hero has a slow ambient glow, content groups reveal as they enter the viewport, and cards/buttons use brief hover feedback. All motion is disabled or softened for `prefers-reduced-motion`.
+
 ## DBI pattern mapping
 
 - Header and action prompt map to the institutional header.

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, GraduationCap, Landmark, Network } from "lucide-react";
 import { ProjectCard } from "@/components/Card";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { news, projects } from "@/lib/content";
 
 const focus = [
@@ -34,7 +35,7 @@ export default function Home() {
             <h2 id="focus-heading">Applied research with institutional purpose</h2>
             <p>Research themes designed to connect emerging technology with Nigeria’s real-world priorities.</p>
           </div>
-          <div className="grid-4">
+          <ScrollReveal className="grid-4">
             {focus.map(({title,detail,href,Icon},i)=>(
               <Link key={title} href={href} className="card focus-card" style={{"--stagger":`${i*65}ms`} as React.CSSProperties}>
                 <span className="focus-icon"><Icon size={22} strokeWidth={1.8}/></span>
@@ -43,7 +44,7 @@ export default function Home() {
                 <span className="card-link">Explore area <ArrowRight size={15}/></span>
               </Link>
             ))}
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -57,16 +58,16 @@ export default function Home() {
             </div>
             <Link className="text-link" href="/projects">View all projects <ArrowRight size={16}/></Link>
           </div>
-          <div className="grid-3">{projects.map(project=><ProjectCard key={project.slug} project={project}/>)}</div>
+          <ScrollReveal className="grid-3">{projects.map(project=><ProjectCard key={project.slug} project={project}/>)}</ScrollReveal>
         </div>
       </section>
 
       <section className="navy-band stats-band" aria-label="Centre metrics">
-        <div className="container stats-grid">
+        <ScrollReveal className="container stats-grid">
           {[["00","Active projects"],["00","Publications"],["00","Research partners"],["00","Team members"]].map(([number,label])=>(
             <div className="stat-item" key={label}><strong className="stats-number">{number}</strong><div className="stats-label">{label}</div></div>
           ))}
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="section" aria-labelledby="news-heading">
@@ -79,7 +80,7 @@ export default function Home() {
             </div>
             <Link className="text-link" href="/news">All updates <ArrowRight size={16}/></Link>
           </div>
-          <div className="grid-3">
+          <ScrollReveal className="grid-3">
             {news.map((post,i)=>(
               <article className="card news-card" key={post.slug}>
                 <div className="photo-placeholder" style={{"--stagger":`${i*65}ms`} as React.CSSProperties}><span>Image placeholder</span></div>
@@ -91,7 +92,7 @@ export default function Home() {
                 </div>
               </article>
             ))}
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -102,9 +103,9 @@ export default function Home() {
             <h2>Built on trust and strong partnerships</h2>
             <p className="placeholder">Partner names and approved logo assets are placeholders.</p>
           </div>
-          <div className="partner-logos" aria-label="Standards placeholders">
+          <ScrollReveal className="partner-logos" aria-label="Standards placeholders">
             <span>ISO <strong>9001:2015</strong></span><span>ISO <strong>27001:2022</strong></span><span>ISO <strong>17024:2012</strong></span>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -116,8 +117,13 @@ export default function Home() {
       </section>
       <style>{`
         .hero-footnote{display:flex;align-items:center;gap:.55rem;margin-top:3rem;color:#dce5fa;font-size:.82rem}
+        .hero{isolation:isolate}
+        .hero::after{content:"";position:absolute;z-index:-1;top:8%;right:-8%;width:min(48vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(161,187,241,.18),rgba(161,187,241,.04) 42%,transparent 70%);filter:blur(12px);pointer-events:none;animation:hero-drift 16s ease-in-out infinite alternate}
+        @keyframes hero-drift{from{transform:translate3d(0,-2%,0) scale(.96);opacity:.7}to{transform:translate3d(-4%,3%,0) scale(1.06);opacity:1}}
         .hero-pulse{width:7px;height:7px;border-radius:50%;background:#a9c2ff;box-shadow:0 0 0 5px rgba(169,194,255,.13)}
         .focus-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#eef2fa,#e3e9f4);color:#284382}
+        .focus-card:hover .focus-icon{transform:translateY(-2px) rotate(-4deg);background:linear-gradient(145deg,#e1e9f8,#d4def0)}
+        .focus-icon{transition:transform .22s ease,background .22s ease}
         .focus-card p{margin-bottom:1.1rem;color:#596477;font-size:.94rem;line-height:1.55}
         .card-link,.text-link{display:inline-flex;align-items:center;gap:.45rem;color:#284382;font-size:.9rem;font-weight:700}
         .card-link svg,.text-link svg{transition:transform .18s ease}
@@ -143,6 +149,7 @@ export default function Home() {
         .cta-inner h2{margin-bottom:.45rem}
         .cta-inner p:last-child{margin:0;color:#e3eafa}
         @media(max-width:700px){.hero-footnote{flex-wrap:wrap;margin-top:2rem}.section-heading-row{align-items:flex-start;flex-direction:column;gap:.5rem}.section-heading-row .section-heading{margin-bottom:.5rem}.partner-inner{grid-template-columns:1fr;gap:1.5rem}.partner-logos{gap:.5rem}.partner-logos span{padding:.8rem .35rem;font-size:.67rem}.partner-logos strong{font-size:.76rem}.cta-inner{align-items:flex-start;flex-direction:column}.stat-item+.stat-item::before{display:none}}
+        @media(prefers-reduced-motion:reduce){.hero::after{animation:none}.focus-card:hover .focus-icon{transform:none}}
       `}</style>
     </>
   );
