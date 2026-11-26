@@ -1,0 +1,4 @@
+import { PageHeading } from "@/components/PageHeading";
+import { projects } from "@/lib/content";
+export function generateStaticParams(){return projects.map(p=>({slug:p.slug}))}
+export default async function ProjectDetail({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=projects.find(x=>x.slug===slug)!;return <><PageHeading eyebrow="Project / Placeholder" title={p.title} description={p.summary}/><section className="section"><div className="container" style={{ maxWidth:820 }}><p><strong>Problem:</strong> Placeholder problem statement.</p><p><strong>Approach:</strong> Placeholder approach description.</p><p><strong>Outcomes:</strong> No outcomes are claimed. Metrics must be added by the project team.</p><div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{p.technology.map(t=><span className="tag" key={t}>{t}</span>)}</div></div></section></>}

@@ -1,0 +1,4 @@
+import { PageHeading } from "@/components/PageHeading";
+import { team } from "@/lib/content";
+export const metadata={title:"Team"};
+export default function TeamPage(){return <><PageHeading eyebrow="People" title="AIDC team" description="Illustrative team entries; no real person identities or credentials are implied."/><section className="section"><div className="container"><div className="grid-3">{team.map((p,i)=><article className="card" key={p.name}><div style={{height:220,background:"#dcdcdc",display:"grid",placeItems:"center",color:"#4b5563"}}>Portrait placeholder {i+1}</div><div className="card-body"><span className="tag">{p.group}</span><h2 style={{fontSize:20,margin:"10px 0 4px"}}>{p.name}</h2><p style={{margin:0}}>{p.role}</p><p style={{color:"#4b5563"}}>{p.area}</p></div></article>)}</div></div></section></>}

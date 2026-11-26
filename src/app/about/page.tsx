@@ -1,0 +1,7 @@
+import { PageHeading } from "@/components/PageHeading";
+
+export const metadata = { title:"About" };
+
+export default function AboutPage() {
+  return <><PageHeading eyebrow="About AIDC" title="About the AI Development Centre" description="DBI's institutional programme for applied AI research, skills and responsible innovation."/><section className="section"><div className="container" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"2rem" }}><div><p className="eyebrow">Vision and mission</p><h2>Vision</h2><p>Developing functional capacity in ICT.</p><h2>Mission</h2><p>To be a Centre of Excellence for ICT innovation and capacity building.</p></div><div><p className="eyebrow">Why AIDC</p><h2>A centre for practical, responsible AI</h2><p className="placeholder">Detailed programme context, governance and leadership statements are placeholders pending DBI approval.</p></div></div></section><section className="section section-grey"><div className="container"><p className="eyebrow">Core values · iRIDE</p><h2>Integrity · Responsiveness · Innovation · Dynamism · Excellence</h2></div></section><section className="section"><div className="container grid-3"><div className="card card-body"><h3>Abuja HQ</h3><p>#8 P.O.W. Mafemi Crescent, Utako, Abuja</p></div><div className="card card-body"><h3>Lagos campus</h3><p>Campus address placeholder</p></div><div className="card card-body"><h3>Kano and Yola campuses</h3><p>Campus addresses are placeholders</p></div></div></section></>;
+}
